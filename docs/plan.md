@@ -37,8 +37,11 @@ Reglas:
 ## Estética
 
 - **2.5D:** la casa se ve en corte lateral, como casa de muñecas.
-- Escenario **3D low-poly**.
-- Personajes como **sprites 2D** (en el prototipo están dibujados por código).
+- Escenario **3D caricaturesco**: casa de muñecas con empapelados, pisos de madera y cerámica,
+  ventanas con cortinas, lámparas cálidas por cuarto, sombras suaves y techo de tejas.
+- Muebles y personajes son **modelos 3D animados** con licencia CC0 (KayKit, Kenney, Quaternius),
+  recoloreados a nuestro gusto. Detalle en [creditos.md](creditos.md).
+- Los modelos viven en `src/assets/models/` como `.glb` y en el build quedan embebidos en el JS.
 
 ## Stack
 

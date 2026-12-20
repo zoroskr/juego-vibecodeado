@@ -29,6 +29,11 @@ export class LevelScene implements GameScene {
     ctx.keyboard.clearPresses();
   }
 
+  /** Se resuelve cuando la vista terminó de cargar modelos. */
+  get ready(): Promise<void> {
+    return this.view.ready;
+  }
+
   /** Avanza la simulación `steps` pasos con una entrada dada. */
   step(input: InputState, steps = 1): void {
     for (let i = 0; i < steps; i++) {

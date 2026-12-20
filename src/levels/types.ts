@@ -4,12 +4,22 @@ export interface Pos {
   x: number;
 }
 
+export type WallpaperStyle = "plain" | "stripes" | "dots" | "diamonds" | "tiles";
+export type FloorStyle = "wood" | "tiles" | "carpet";
+
 export interface RoomDef {
   id: string;
   name: string;
   x0: number;
   x1: number;
   wallColor: string;
+  /** Dibujo del empapelado (por defecto liso). */
+  wallpaper?: WallpaperStyle;
+  /** Tipo de piso (por defecto madera). */
+  floorStyle?: FloorStyle;
+  floorColor?: string;
+  /** Centros (x) de las ventanas en la pared del fondo. */
+  windows?: number[];
 }
 
 export interface FloorDef {
@@ -24,7 +34,7 @@ export interface StairsDef {
   upperX: number;
 }
 
-/** Mueble decorativo hecho con formas simples. */
+/** Mueble o adorno. Si tiene `model`, se dibuja con ese modelo 3D dentro de su caja. */
 export interface PropDef {
   id: string;
   name: string;
@@ -35,7 +45,17 @@ export interface PropDef {
   depth: number;
   /** Profundidad del centro (0 = plano de los personajes, positivo = hacia la pared del fondo). */
   z: number;
-  color: string;
+  /** Color de la caja de reemplazo si no hay modelo (o mientras carga). */
+  color?: string;
+  /**
+   * Modelo .glb dentro de `src/assets/models/` (por ejemplo "kaykit-furniture/couch.glb"), o un
+   * objeto dibujado por código: "@curtain".
+   */
+  model?: string;
+  /** Giro en grados alrededor del eje vertical. */
+  rotation?: number;
+  /** Altura sobre el piso (cuadros, estantes de pared). */
+  elevation?: number;
 }
 
 export interface HidingSpotDef {
@@ -82,10 +102,29 @@ export interface WaypointDef {
   x: number;
   waitSeconds: number;
   activity: string;
+  /** Pose del vecino mientras espera acá (por defecto parado). */
+  pose?: WaypointPose;
+}
+
+export type WaypointPose = "stand" | "sit" | "sleep";
+
+/** Aspecto de un personaje 3D (modelo glTF animado). */
+export interface CharacterLookDef {
+  /** Modelo .glb dentro de `src/assets/models/`. */
+  model: string;
+  /** Altura en metros. */
+  height: number;
+  /** Ancho relativo (1 = normal, más = más panzón). */
+  girth: number;
+  /** Color por nombre de material del modelo (por ejemplo "Shirt": "#ffffff"). */
+  colors: Record<string, string>;
+  /** Materiales cuyas mallas no se dibujan (por ejemplo, un sombrero). */
+  hide: string[];
 }
 
 export interface NeighbourDef {
   name: string;
+  look: CharacterLookDef;
   start: Pos;
   speed: number;
   angrySpeed: number;

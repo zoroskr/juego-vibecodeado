@@ -27,6 +27,11 @@ export class TitleScene implements GameScene {
     );
   }
 
+  /** Se resuelve cuando el nivel de fondo terminó de cargar modelos. */
+  get ready(): Promise<void> {
+    return this.backdrop.ready;
+  }
+
   update(dt: number): void {
     this.backdrop.update(dt);
     if (this.ctx.keyboard.consumePress("Enter") || this.ctx.keyboard.consumePress("Space")) {

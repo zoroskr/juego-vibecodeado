@@ -9,12 +9,12 @@ async function openGame(page: Page, errors: string[]): Promise<void> {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/?debug");
   await page.waitForFunction(() => window.__game !== undefined, null, { timeout: 90_000 });
-  await page.waitForTimeout(1000);
+  await page.evaluate(() => window.__game?.ready());
 }
 
 async function shot(page: Page, name: string): Promise<void> {
   await page.evaluate(() => {
-    window.__game?.renderFrames(3);
+    window.__game?.renderFrames(20);
   });
   await page.screenshot({ path: `screenshots/${name}.png` });
 }
@@ -27,6 +27,7 @@ test("título, bromas, persecución y final", async ({ page }) => {
   await page.evaluate(() => {
     window.__game?.start();
   });
+  await page.evaluate(() => window.__game?.ready());
   await shot(page, "1-inicio");
 
   // El pibe espera a que el vecino deje el sillón, va a la cocina y agarra la banana.

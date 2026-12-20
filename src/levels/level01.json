@@ -8,22 +8,91 @@
     "floors": [
       {
         "rooms": [
-          { "id": "hall", "name": "Entrada", "x0": 0, "x1": 5, "wallColor": "#d9c7a7" },
-          { "id": "living", "name": "Living", "x0": 5, "x1": 12, "wallColor": "#a9c6a0" },
-          { "id": "kitchen", "name": "Cocina", "x0": 12, "x1": 20, "wallColor": "#e8d27a" }
+          {
+            "id": "hall",
+            "name": "Entrada",
+            "x0": 0,
+            "x1": 5,
+            "wallColor": "#e6d3ad",
+            "wallpaper": "stripes",
+            "windows": [1.7]
+          },
+          {
+            "id": "living",
+            "name": "Living",
+            "x0": 5,
+            "x1": 12,
+            "wallColor": "#a8c79c",
+            "wallpaper": "diamonds",
+            "floorColor": "#a8703f"
+          },
+          {
+            "id": "kitchen",
+            "name": "Cocina",
+            "x0": 12,
+            "x1": 20,
+            "wallColor": "#f3e6b8",
+            "wallpaper": "tiles",
+            "floorStyle": "tiles",
+            "floorColor": "#e4ddd0",
+            "windows": [13.6]
+          }
         ]
       },
       {
         "rooms": [
-          { "id": "bathroom", "name": "Baño", "x0": 0, "x1": 5, "wallColor": "#9fc9d8" },
-          { "id": "corridor", "name": "Pasillo", "x0": 5, "x1": 10, "wallColor": "#d8b4a0" },
-          { "id": "bedroom", "name": "Dormitorio", "x0": 10, "x1": 15, "wallColor": "#b7a6d6" },
-          { "id": "study", "name": "Estudio", "x0": 15, "x1": 20, "wallColor": "#c9b08a" }
+          {
+            "id": "bathroom",
+            "name": "Baño",
+            "x0": 0,
+            "x1": 5,
+            "wallColor": "#a9d3e0",
+            "wallpaper": "tiles",
+            "floorStyle": "tiles",
+            "floorColor": "#dfe9ee",
+            "windows": [1.0]
+          },
+          {
+            "id": "corridor",
+            "name": "Pasillo",
+            "x0": 5,
+            "x1": 10,
+            "wallColor": "#e0b9a3",
+            "wallpaper": "stripes",
+            "windows": [8.7]
+          },
+          {
+            "id": "bedroom",
+            "name": "Dormitorio",
+            "x0": 10,
+            "x1": 15,
+            "wallColor": "#bcaedb",
+            "wallpaper": "dots",
+            "floorColor": "#b98455",
+            "windows": [12]
+          },
+          {
+            "id": "study",
+            "name": "Estudio",
+            "x0": 15,
+            "x1": 20,
+            "wallColor": "#cfb489",
+            "wallpaper": "diamonds",
+            "floorColor": "#9c6a3e",
+            "windows": [16.4]
+          }
         ]
       }
     ]
   },
-  "stairs": [{ "id": "main", "lowerFloor": 0, "lowerX": 3.5, "upperX": 7 }],
+  "stairs": [
+    {
+      "id": "main",
+      "lowerFloor": 0,
+      "lowerX": 3.5,
+      "upperX": 7
+    }
+  ],
   "props": [
     {
       "id": "doormat",
@@ -34,7 +103,43 @@
       "height": 0.05,
       "depth": 0.8,
       "z": 0,
-      "color": "#8a5a3c"
+      "model": "kaykit-furniture/rug_rectangle_B.glb",
+      "rotation": 90
+    },
+    {
+      "id": "coat-rack",
+      "name": "Perchero",
+      "floor": 0,
+      "x": 0.6,
+      "width": 0.6,
+      "height": 1.9,
+      "depth": 0.6,
+      "z": 1.7,
+      "model": "kenney-furniture/coatRackStanding.glb",
+      "rotation": 180
+    },
+    {
+      "id": "hall-plant",
+      "name": "Planta",
+      "floor": 0,
+      "x": 2.8,
+      "width": 0.7,
+      "height": 1.1,
+      "depth": 0.7,
+      "z": 1.7,
+      "model": "kaykit-furniture/cactus_medium_A.glb",
+      "rotation": 180
+    },
+    {
+      "id": "curtain",
+      "name": "Cortina",
+      "floor": 0,
+      "x": 6.3,
+      "width": 1.1,
+      "height": 2.6,
+      "depth": 0.3,
+      "z": 0.45,
+      "model": "@curtain"
     },
     {
       "id": "armchair",
@@ -42,87 +147,308 @@
       "floor": 0,
       "x": 9,
       "width": 1.6,
-      "height": 1.1,
-      "depth": 1,
+      "height": 1.15,
+      "depth": 1.1,
       "z": 0.9,
-      "color": "#b0413e"
+      "model": "kaykit-furniture/armchair_pillows.glb",
+      "rotation": 180
+    },
+    {
+      "id": "living-rug",
+      "name": "Alfombra",
+      "floor": 0,
+      "x": 9.6,
+      "width": 3.2,
+      "height": 0.05,
+      "depth": 1.8,
+      "z": 0.5,
+      "model": "kaykit-furniture/rug_rectangle_stripes_A.glb",
+      "rotation": 180
+    },
+    {
+      "id": "tv-stand",
+      "name": "Mueble de la tele",
+      "floor": 0,
+      "x": 11.1,
+      "width": 1.3,
+      "height": 0.6,
+      "depth": 0.55,
+      "z": 1.65,
+      "model": "kenney-furniture/cabinetTelevision.glb",
+      "rotation": 180
     },
     {
       "id": "tv",
       "name": "Tele",
       "floor": 0,
-      "x": 11.2,
+      "x": 11.1,
+      "width": 1.0,
+      "height": 0.75,
+      "depth": 0.6,
+      "z": 1.65,
+      "model": "kenney-furniture/televisionVintage.glb",
+      "rotation": 180,
+      "elevation": 0.6
+    },
+    {
+      "id": "living-lamp",
+      "name": "Lámpara de pie",
+      "floor": 0,
+      "x": 7.7,
+      "width": 0.7,
+      "height": 1.9,
+      "depth": 0.7,
+      "z": 1.6,
+      "model": "kaykit-furniture/lamp_standing.glb",
+      "rotation": 180
+    },
+    {
+      "id": "living-frame-a",
+      "name": "Cuadro grande",
+      "floor": 0,
+      "x": 9.3,
+      "width": 1.0,
+      "height": 1.1,
+      "depth": 0.2,
+      "z": 1.95,
+      "model": "kaykit-furniture/pictureframe_large_A.glb",
+      "elevation": 1.35,
+      "rotation": 180
+    },
+    {
+      "id": "living-frame-b",
+      "name": "Cuadro chico",
+      "floor": 0,
+      "x": 10.3,
+      "width": 0.5,
+      "height": 0.55,
+      "depth": 0.2,
+      "z": 1.95,
+      "model": "kaykit-furniture/pictureframe_small_B.glb",
+      "elevation": 1.6,
+      "rotation": 180
+    },
+    {
+      "id": "living-shelf",
+      "name": "Estante",
+      "floor": 0,
+      "x": 7.6,
       "width": 1.2,
-      "height": 1.4,
-      "depth": 0.5,
-      "z": 1.4,
-      "color": "#2f3542"
+      "height": 0.5,
+      "depth": 0.35,
+      "z": 1.95,
+      "model": "kaykit-furniture/shelf_B_small_decorated.glb",
+      "elevation": 2.0,
+      "rotation": 180
+    },
+    {
+      "id": "kitchen-table",
+      "name": "Mesa de la cocina",
+      "floor": 0,
+      "x": 13.6,
+      "width": 1.6,
+      "height": 0.85,
+      "depth": 1.0,
+      "z": 1.1,
+      "model": "kaykit-restaurant/kitchentable_A.glb",
+      "rotation": 180
+    },
+    {
+      "id": "kitchen-chair",
+      "name": "Silla",
+      "floor": 0,
+      "x": 12.8,
+      "width": 0.55,
+      "height": 1.0,
+      "depth": 0.6,
+      "z": 1.1,
+      "model": "kaykit-restaurant/chair_A.glb",
+      "rotation": 90
     },
     {
       "id": "fridge",
       "name": "Heladera",
       "floor": 0,
       "x": 15,
-      "width": 1.2,
+      "width": 1.0,
       "height": 2.2,
       "depth": 0.9,
-      "z": 1.2,
-      "color": "#e8eef2"
+      "z": 1.5,
+      "model": "kaykit-restaurant/fridge_A.glb",
+      "rotation": 180
+    },
+    {
+      "id": "sink",
+      "name": "Pileta",
+      "floor": 0,
+      "x": 16.4,
+      "width": 1.0,
+      "height": 1.05,
+      "depth": 0.9,
+      "z": 1.55,
+      "model": "kenney-furniture/kitchenSink.glb",
+      "rotation": 180
     },
     {
       "id": "counter",
       "name": "Mesada",
       "floor": 0,
       "x": 17.5,
-      "width": 2.4,
-      "height": 1,
+      "width": 1.1,
+      "height": 1.05,
       "depth": 0.9,
-      "z": 1.2,
-      "color": "#7b6d5b"
+      "z": 1.55,
+      "model": "kenney-furniture/kitchenCabinetDrawer.glb",
+      "rotation": 180
     },
     {
-      "id": "curtain",
-      "name": "Cortina",
+      "id": "stove",
+      "name": "Cocina",
       "floor": 0,
-      "x": 6.3,
-      "width": 1,
-      "height": 2.4,
-      "depth": 0.15,
-      "z": 1.5,
-      "color": "#d97b66"
+      "x": 18.55,
+      "width": 1.0,
+      "height": 1.05,
+      "depth": 0.9,
+      "z": 1.55,
+      "model": "kenney-furniture/kitchenStove.glb",
+      "rotation": 180
+    },
+    {
+      "id": "upper-cabinet",
+      "name": "Alacena",
+      "floor": 0,
+      "x": 17.1,
+      "width": 2.2,
+      "height": 0.8,
+      "depth": 0.5,
+      "z": 1.75,
+      "model": "kaykit-restaurant/kitchencabinet.glb",
+      "rotation": 180,
+      "elevation": 1.75
     },
     {
       "id": "pantry",
       "name": "Despensa",
       "floor": 0,
-      "x": 19.3,
-      "width": 1.1,
+      "x": 19.5,
+      "width": 0.9,
       "height": 2.4,
       "depth": 0.8,
-      "z": 1.3,
-      "color": "#8c6a4a"
+      "z": 1.5,
+      "model": "kenney-furniture/bookcaseClosedDoors.glb",
+      "rotation": 180
     },
     {
       "id": "toilet",
       "name": "Inodoro",
       "floor": 1,
-      "x": 1.5,
+      "x": 1.0,
       "width": 0.7,
-      "height": 0.9,
-      "depth": 0.7,
-      "z": 1.2,
-      "color": "#f4f4f4"
+      "height": 0.95,
+      "depth": 0.8,
+      "z": 1.6,
+      "model": "kenney-furniture/toilet.glb",
+      "rotation": 180
     },
     {
-      "id": "sink",
+      "id": "bath-sink",
       "name": "Lavatorio",
       "floor": 1,
-      "x": 3,
-      "width": 0.9,
+      "x": 2.4,
+      "width": 0.7,
       "height": 1.1,
+      "depth": 0.55,
+      "z": 1.75,
+      "model": "kenney-furniture/bathroomSink.glb",
+      "rotation": 180
+    },
+    {
+      "id": "bath-mirror",
+      "name": "Espejo",
+      "floor": 1,
+      "x": 2.4,
+      "width": 0.6,
+      "height": 0.7,
+      "depth": 0.15,
+      "z": 1.95,
+      "model": "kenney-furniture/bathroomMirror.glb",
+      "rotation": 180,
+      "elevation": 1.35
+    },
+    {
+      "id": "towels",
+      "name": "Toallero",
+      "floor": 1,
+      "x": 0.3,
+      "width": 0.4,
+      "height": 0.6,
+      "depth": 0.5,
+      "z": 1.0,
+      "model": "kaykit-restaurant/towelrail.glb",
+      "rotation": 90,
+      "elevation": 1.0
+    },
+    {
+      "id": "corridor-rug",
+      "name": "Alfombra",
+      "floor": 1,
+      "x": 8.4,
+      "width": 2.6,
+      "height": 0.04,
+      "depth": 1.0,
+      "z": 0.1,
+      "model": "kaykit-furniture/rug_oval_A.glb",
+      "rotation": 180
+    },
+    {
+      "id": "corridor-table",
+      "name": "Mesita",
+      "floor": 1,
+      "x": 9.4,
+      "width": 0.8,
+      "height": 0.8,
+      "depth": 0.5,
+      "z": 1.7,
+      "model": "kaykit-furniture/table_small.glb",
+      "rotation": 180
+    },
+    {
+      "id": "corridor-lamp",
+      "name": "Velador",
+      "floor": 1,
+      "x": 9.4,
+      "width": 0.4,
+      "height": 0.6,
+      "depth": 0.4,
+      "z": 1.7,
+      "model": "kaykit-furniture/lamp_table.glb",
+      "elevation": 0.8,
+      "rotation": 180
+    },
+    {
+      "id": "corridor-plant",
+      "name": "Planta",
+      "floor": 1,
+      "x": 7.7,
+      "width": 0.6,
+      "height": 1.0,
       "depth": 0.6,
-      "z": 1.3,
-      "color": "#f4f4f4"
+      "z": 1.7,
+      "model": "kaykit-furniture/cactus_small_A.glb",
+      "rotation": 180
+    },
+    {
+      "id": "corridor-frame",
+      "name": "Cuadro",
+      "floor": 1,
+      "x": 7.6,
+      "width": 0.5,
+      "height": 0.6,
+      "depth": 0.15,
+      "z": 1.95,
+      "model": "kaykit-furniture/pictureframe_small_A.glb",
+      "elevation": 1.4,
+      "rotation": 180
     },
     {
       "id": "bed",
@@ -130,10 +456,47 @@
       "floor": 1,
       "x": 12,
       "width": 2.6,
-      "height": 0.7,
+      "height": 1.0,
+      "depth": 2.2,
+      "z": 1.05,
+      "model": "kaykit-furniture/bed_double_A.glb"
+    },
+    {
+      "id": "nightstand",
+      "name": "Mesa de luz",
+      "floor": 1,
+      "x": 10.5,
+      "width": 0.7,
+      "height": 0.6,
+      "depth": 0.6,
+      "z": 1.7,
+      "model": "kaykit-furniture/cabinet_small.glb",
+      "rotation": 180
+    },
+    {
+      "id": "bed-lamp",
+      "name": "Velador",
+      "floor": 1,
+      "x": 10.5,
+      "width": 0.4,
+      "height": 0.55,
+      "depth": 0.4,
+      "z": 1.7,
+      "model": "kaykit-furniture/lamp_table.glb",
+      "elevation": 0.6,
+      "rotation": 180
+    },
+    {
+      "id": "bedroom-rug",
+      "name": "Alfombra",
+      "floor": 1,
+      "x": 12,
+      "width": 3.0,
+      "height": 0.04,
       "depth": 1.4,
-      "z": 0.9,
-      "color": "#5872a8"
+      "z": -0.2,
+      "model": "kaykit-furniture/rug_oval_B.glb",
+      "rotation": 180
     },
     {
       "id": "closet",
@@ -143,8 +506,9 @@
       "width": 1.1,
       "height": 2.5,
       "depth": 0.8,
-      "z": 1.3,
-      "color": "#7a5537"
+      "z": 1.5,
+      "model": "kenney-furniture/bookcaseClosedDoors.glb",
+      "rotation": 180
     },
     {
       "id": "desk",
@@ -154,14 +518,105 @@
       "width": 2,
       "height": 1,
       "depth": 0.9,
-      "z": 1.2,
-      "color": "#6b4e34"
+      "z": 1.4,
+      "model": "kenney-furniture/desk.glb",
+      "rotation": 180
+    },
+    {
+      "id": "desk-chair",
+      "name": "Silla",
+      "floor": 1,
+      "x": 18.2,
+      "width": 0.6,
+      "height": 1.05,
+      "depth": 0.6,
+      "z": 0.75,
+      "model": "kaykit-furniture/chair_A_wood.glb",
+      "rotation": 180
+    },
+    {
+      "id": "desk-lamp",
+      "name": "Lámpara",
+      "floor": 1,
+      "x": 17.4,
+      "width": 0.35,
+      "height": 0.5,
+      "depth": 0.35,
+      "z": 1.55,
+      "model": "kaykit-furniture/lamp_table.glb",
+      "elevation": 1.0,
+      "rotation": 180
+    },
+    {
+      "id": "books",
+      "name": "Libros",
+      "floor": 1,
+      "x": 18.9,
+      "width": 0.5,
+      "height": 0.3,
+      "depth": 0.3,
+      "z": 1.55,
+      "model": "kaykit-furniture/book_set.glb",
+      "elevation": 1.0,
+      "rotation": 180
+    },
+    {
+      "id": "study-shelf",
+      "name": "Biblioteca",
+      "floor": 1,
+      "x": 19.5,
+      "width": 0.9,
+      "height": 2.2,
+      "depth": 0.5,
+      "z": 1.7,
+      "model": "kenney-furniture/bookcaseOpen.glb",
+      "rotation": 180
+    },
+    {
+      "id": "study-wall-shelf",
+      "name": "Estante",
+      "floor": 1,
+      "x": 18,
+      "width": 1.4,
+      "height": 0.55,
+      "depth": 0.35,
+      "z": 1.95,
+      "model": "kaykit-furniture/shelf_B_large_decorated.glb",
+      "elevation": 1.9,
+      "rotation": 180
+    },
+    {
+      "id": "study-lamp",
+      "name": "Lámpara de pie",
+      "floor": 1,
+      "x": 15.6,
+      "width": 0.6,
+      "height": 1.8,
+      "depth": 0.6,
+      "z": 1.6,
+      "model": "kaykit-furniture/lamp_standing.glb",
+      "rotation": 180
     }
   ],
   "hidingSpots": [
-    { "id": "curtain", "name": "la cortina", "floor": 0, "x": 6.3 },
-    { "id": "pantry", "name": "la despensa", "floor": 0, "x": 19.3 },
-    { "id": "closet", "name": "el ropero", "floor": 1, "x": 14.3 }
+    {
+      "id": "curtain",
+      "name": "la cortina",
+      "floor": 0,
+      "x": 6.3
+    },
+    {
+      "id": "pantry",
+      "name": "la despensa",
+      "floor": 0,
+      "x": 19.3
+    },
+    {
+      "id": "closet",
+      "name": "el ropero",
+      "floor": 1,
+      "x": 14.3
+    }
   ],
   "items": [
     {
@@ -190,7 +645,9 @@
       "itemId": "banana",
       "floor": 1,
       "x": 8.5,
-      "trigger": { "kind": "walkOver" },
+      "trigger": {
+        "kind": "walkOver"
+      },
       "points": 100,
       "reactionText": "¡¡WAAAH!! ¡Una cáscara!",
       "stunSeconds": 3
@@ -201,7 +658,10 @@
       "itemId": "glue",
       "floor": 0,
       "x": 9,
-      "trigger": { "kind": "waypoint", "waypointId": "armchair" },
+      "trigger": {
+        "kind": "waypoint",
+        "waypointId": "armchair"
+      },
       "points": 150,
       "reactionText": "¡Me quedé pegado al sillón!",
       "stunSeconds": 4
@@ -214,7 +674,8 @@
       "floor": 0,
       "x": 9,
       "waitSeconds": 6,
-      "activity": "Mira la tele"
+      "activity": "Mira la tele",
+      "pose": "sit"
     },
     {
       "id": "fridge",
@@ -230,7 +691,8 @@
       "floor": 1,
       "x": 12,
       "waitSeconds": 6,
-      "activity": "Duerme la siesta"
+      "activity": "Duerme la siesta",
+      "pose": "sleep"
     },
     {
       "id": "bathroom",
@@ -251,7 +713,24 @@
   ],
   "neighbour": {
     "name": "Don Rulo",
-    "start": { "floor": 0, "x": 9 },
+    "look": {
+      "model": "quaternius-characters/OldClassy_Male.glb",
+      "height": 1.95,
+      "girth": 1.3,
+      "colors": {
+        "Skin": "#eab08c",
+        "Shirt": "#f4efe2",
+        "Pants": "#5d6470",
+        "Detail": "#7a3b2e",
+        "Belt": "#3a2a20",
+        "Hair": "#c9c9c9"
+      },
+      "hide": ["Hat"]
+    },
+    "start": {
+      "floor": 0,
+      "x": 9
+    },
     "speed": 2,
     "angrySpeed": 2.8,
     "chaseSpeed": 3.4,
@@ -259,8 +738,17 @@
     "routine": ["armchair", "fridge", "bed", "bathroom"],
     "angryRoutine": ["armchair", "window", "fridge", "bed"]
   },
-  "player": { "start": { "floor": 0, "x": 0.8 }, "speed": 4 },
-  "exit": { "floor": 0, "x": 0.6 },
+  "player": {
+    "start": {
+      "floor": 0,
+      "x": 0.8
+    },
+    "speed": 4
+  },
+  "exit": {
+    "floor": 0,
+    "x": 0.6
+  },
   "scoring": {
     "comboWindowSeconds": 30,
     "comboBonus": 100,
