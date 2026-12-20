@@ -1,0 +1,148 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1d1d1d;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: #222;
+}
+.hud-panel {
+  position: absolute;
+  background: rgba(255, 250, 235, 0.92);
+  border: 3px solid #222;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 16px;
+  box-shadow: 3px 3px 0 #222;
+}
+.hud-stats {
+  top: 14px;
+  left: 14px;
+}
+.hud-pranks {
+  top: 14px;
+  right: 14px;
+  min-width: 220px;
+}
+.hud-pranks .prank-armed {
+  color: #b26b00;
+}
+.hud-pranks .prank-done {
+  color: #2b8a3e;
+  text-decoration: line-through;
+}
+.hud-inventory {
+  bottom: 14px;
+  left: 14px;
+}
+.hud-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #ffe04d;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.hud-hint.visible,
+.hud-toast.visible {
+  opacity: 1;
+}
+.hud-toast {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  font-size: 30px;
+  font-weight: 900;
+  color: #fff;
+  -webkit-text-stroke: 1.5px #222;
+  text-shadow: 3px 3px 0 #222;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.hud-toast[data-kind="good"] {
+  color: #7be36b;
+}
+.hud-toast[data-kind="bad"] {
+  color: #ff5a4a;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(20, 18, 30, 0.55);
+  color: #fff;
+  text-shadow: 2px 2px 0 #222;
+}
+.overlay h1 {
+  font-size: 64px;
+  margin: 0 0 8px;
+  color: #ffe04d;
+  -webkit-text-stroke: 2px #222;
+  transform: rotate(-3deg);
+}
+.overlay h2 {
+  margin: 0 0 12px;
+}
+.overlay p {
+  max-width: 640px;
+  font-size: 20px;
+}
+.overlay .keys {
+  list-style: none;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.overlay .press {
+  font-weight: bold;
+  color: #ffe04d;
+  animation: blink 1.2s infinite;
+}
+.overlay .stars {
+  font-size: 56px;
+  color: #ffd43b;
+}
+.overlay table {
+  font-size: 22px;
+  border-spacing: 24px 4px;
+}
+.overlay td:last-child {
+  text-align: right;
+}
+.overlay .total {
+  font-weight: bold;
+  color: #ffe04d;
+}
+.overlay.lost h1 {
+  color: #ff5a4a;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+.hud-hint:empty {
+  display: none;
+}

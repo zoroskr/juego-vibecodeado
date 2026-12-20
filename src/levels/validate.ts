@@ -1,0 +1,112 @@
+import type { LevelDef, Pos } from "./types";
+
+/**
+ * Revisa que un nivel cargado desde datos sea coherente: referencias que existen,
+ * posiciones dentro de la casa y rutinas no vacías. Devuelve la lista de errores.
+ */
+export function findLevelErrors(level: LevelDef): string[] {
+  const errors: string[] = [];
+  const floorCount = level.house.floors.length;
+  const width = level.house.width;
+
+  const checkPos = (what: string, pos: Pos): void => {
+    if (!Number.isInteger(pos.floor) || pos.floor < 0 || pos.floor >= floorCount) {
+      errors.push(`${what}: piso ${pos.floor} no existe`);
+    }
+    if (pos.x < 0 || pos.x > width) {
+      errors.push(`${what}: x=${pos.x} está fuera de la casa (0..${width})`);
+    }
+  };
+
+  const checkUnique = (what: string, ids: string[]): void => {
+    const seen = new Set<string>();
+    for (const id of ids) {
+      if (seen.has(id)) errors.push(`${what}: id repetido "${id}"`);
+      seen.add(id);
+    }
+  };
+
+  level.house.floors.forEach((floor, index) => {
+    const rooms = [...floor.rooms].sort((a, b) => a.x0 - b.x0);
+    let cursor = 0;
+    for (const room of rooms) {
+      if (room.x0 !== cursor)
+        errors.push(`piso ${index}: hueco o superposición antes de "${room.id}"`);
+      if (room.x1 <= room.x0) errors.push(`piso ${index}: "${room.id}" tiene ancho inválido`);
+      cursor = room.x1;
+    }
+    if (cursor !== width) errors.push(`piso ${index}: las habitaciones no cubren todo el ancho`);
+  });
+
+  for (const stairs of level.stairs) {
+    checkPos(`escalera ${stairs.id} (abajo)`, { floor: stairs.lowerFloor, x: stairs.lowerX });
+    checkPos(`escalera ${stairs.id} (arriba)`, { floor: stairs.lowerFloor + 1, x: stairs.upperX });
+  }
+
+  const itemIds = new Set(level.items.map((item) => item.id));
+  const waypointIds = new Set(level.waypoints.map((wp) => wp.id));
+  checkUnique(
+    "items",
+    level.items.map((item) => item.id),
+  );
+  checkUnique(
+    "bromas",
+    level.pranks.map((prank) => prank.id),
+  );
+  checkUnique(
+    "waypoints",
+    level.waypoints.map((wp) => wp.id),
+  );
+  checkUnique(
+    "escondites",
+    level.hidingSpots.map((spot) => spot.id),
+  );
+
+  for (const item of level.items) checkPos(`item ${item.id}`, item);
+  for (const spot of level.hidingSpots) checkPos(`escondite ${spot.id}`, spot);
+  for (const wp of level.waypoints) {
+    checkPos(`waypoint ${wp.id}`, wp);
+    if (wp.waitSeconds < 0) errors.push(`waypoint ${wp.id}: espera negativa`);
+  }
+  for (const prop of level.props) checkPos(`mueble ${prop.id}`, prop);
+
+  for (const prank of level.pranks) {
+    checkPos(`broma ${prank.id}`, prank);
+    if (!itemIds.has(prank.itemId))
+      errors.push(`broma ${prank.id}: item "${prank.itemId}" no existe`);
+    if (prank.trigger.kind === "waypoint" && !waypointIds.has(prank.trigger.waypointId)) {
+      errors.push(`broma ${prank.id}: waypoint "${prank.trigger.waypointId}" no existe`);
+    }
+  }
+
+  const { neighbour } = level;
+  checkPos("vecino (inicio)", neighbour.start);
+  for (const [name, routine] of [
+    ["rutina", neighbour.routine],
+    ["rutina enojada", neighbour.angryRoutine],
+  ] as const) {
+    if (routine.length === 0) errors.push(`vecino: ${name} vacía`);
+    for (const id of routine) {
+      if (!waypointIds.has(id)) errors.push(`vecino: ${name} usa waypoint "${id}" que no existe`);
+    }
+  }
+
+  checkPos("jugador (inicio)", level.player.start);
+  checkPos("salida", level.exit);
+
+  const [one, two, three] = level.scoring.starThresholds;
+  if (!(one <= two && two <= three))
+    errors.push("puntaje: los umbrales de estrellas deben ser crecientes");
+
+  return errors;
+}
+
+/** Convierte datos crudos (JSON) en un nivel tipado, o falla con todos los errores juntos. */
+export function loadLevel(raw: unknown): LevelDef {
+  const level = raw as LevelDef;
+  const errors = findLevelErrors(level);
+  if (errors.length > 0) {
+    throw new Error(`Nivel inválido "${level.id}":\n- ${errors.join("\n- ")}`);
+  }
+  return level;
+}

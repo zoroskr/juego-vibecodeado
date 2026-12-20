@@ -1,0 +1,271 @@
+{
+  "id": "level01",
+  "name": "Don Rulo y su siesta sagrada",
+  "intro": "Don Rulo te pinchó la pelota. Hoy se las cobrás: entrá a su casa, prepará dos bromas y salí sin que te vea.",
+  "house": {
+    "width": 20,
+    "floorHeight": 3,
+    "floors": [
+      {
+        "rooms": [
+          { "id": "hall", "name": "Entrada", "x0": 0, "x1": 5, "wallColor": "#d9c7a7" },
+          { "id": "living", "name": "Living", "x0": 5, "x1": 12, "wallColor": "#a9c6a0" },
+          { "id": "kitchen", "name": "Cocina", "x0": 12, "x1": 20, "wallColor": "#e8d27a" }
+        ]
+      },
+      {
+        "rooms": [
+          { "id": "bathroom", "name": "Baño", "x0": 0, "x1": 5, "wallColor": "#9fc9d8" },
+          { "id": "corridor", "name": "Pasillo", "x0": 5, "x1": 10, "wallColor": "#d8b4a0" },
+          { "id": "bedroom", "name": "Dormitorio", "x0": 10, "x1": 15, "wallColor": "#b7a6d6" },
+          { "id": "study", "name": "Estudio", "x0": 15, "x1": 20, "wallColor": "#c9b08a" }
+        ]
+      }
+    ]
+  },
+  "stairs": [{ "id": "main", "lowerFloor": 0, "lowerX": 3.5, "upperX": 7 }],
+  "props": [
+    {
+      "id": "doormat",
+      "name": "Felpudo",
+      "floor": 0,
+      "x": 1,
+      "width": 1.2,
+      "height": 0.05,
+      "depth": 0.8,
+      "z": 0,
+      "color": "#8a5a3c"
+    },
+    {
+      "id": "armchair",
+      "name": "Sillón",
+      "floor": 0,
+      "x": 9,
+      "width": 1.6,
+      "height": 1.1,
+      "depth": 1,
+      "z": 0.9,
+      "color": "#b0413e"
+    },
+    {
+      "id": "tv",
+      "name": "Tele",
+      "floor": 0,
+      "x": 11.2,
+      "width": 1.2,
+      "height": 1.4,
+      "depth": 0.5,
+      "z": 1.4,
+      "color": "#2f3542"
+    },
+    {
+      "id": "fridge",
+      "name": "Heladera",
+      "floor": 0,
+      "x": 15,
+      "width": 1.2,
+      "height": 2.2,
+      "depth": 0.9,
+      "z": 1.2,
+      "color": "#e8eef2"
+    },
+    {
+      "id": "counter",
+      "name": "Mesada",
+      "floor": 0,
+      "x": 17.5,
+      "width": 2.4,
+      "height": 1,
+      "depth": 0.9,
+      "z": 1.2,
+      "color": "#7b6d5b"
+    },
+    {
+      "id": "curtain",
+      "name": "Cortina",
+      "floor": 0,
+      "x": 6.3,
+      "width": 1,
+      "height": 2.4,
+      "depth": 0.15,
+      "z": 1.5,
+      "color": "#d97b66"
+    },
+    {
+      "id": "pantry",
+      "name": "Despensa",
+      "floor": 0,
+      "x": 19.3,
+      "width": 1.1,
+      "height": 2.4,
+      "depth": 0.8,
+      "z": 1.3,
+      "color": "#8c6a4a"
+    },
+    {
+      "id": "toilet",
+      "name": "Inodoro",
+      "floor": 1,
+      "x": 1.5,
+      "width": 0.7,
+      "height": 0.9,
+      "depth": 0.7,
+      "z": 1.2,
+      "color": "#f4f4f4"
+    },
+    {
+      "id": "sink",
+      "name": "Lavatorio",
+      "floor": 1,
+      "x": 3,
+      "width": 0.9,
+      "height": 1.1,
+      "depth": 0.6,
+      "z": 1.3,
+      "color": "#f4f4f4"
+    },
+    {
+      "id": "bed",
+      "name": "Cama",
+      "floor": 1,
+      "x": 12,
+      "width": 2.6,
+      "height": 0.7,
+      "depth": 1.4,
+      "z": 0.9,
+      "color": "#5872a8"
+    },
+    {
+      "id": "closet",
+      "name": "Ropero",
+      "floor": 1,
+      "x": 14.3,
+      "width": 1.1,
+      "height": 2.5,
+      "depth": 0.8,
+      "z": 1.3,
+      "color": "#7a5537"
+    },
+    {
+      "id": "desk",
+      "name": "Escritorio",
+      "floor": 1,
+      "x": 18,
+      "width": 2,
+      "height": 1,
+      "depth": 0.9,
+      "z": 1.2,
+      "color": "#6b4e34"
+    }
+  ],
+  "hidingSpots": [
+    { "id": "curtain", "name": "la cortina", "floor": 0, "x": 6.3 },
+    { "id": "pantry", "name": "la despensa", "floor": 0, "x": 19.3 },
+    { "id": "closet", "name": "el ropero", "floor": 1, "x": 14.3 }
+  ],
+  "items": [
+    {
+      "id": "banana",
+      "name": "Banana",
+      "floor": 0,
+      "x": 17.6,
+      "elevation": 1.05,
+      "shape": "bar",
+      "color": "#f5d33b"
+    },
+    {
+      "id": "glue",
+      "name": "Pegamento",
+      "floor": 1,
+      "x": 18.4,
+      "elevation": 1.05,
+      "shape": "tube",
+      "color": "#f2f2f2"
+    }
+  ],
+  "pranks": [
+    {
+      "id": "banana-peel",
+      "name": "Cáscara en el pasillo",
+      "itemId": "banana",
+      "floor": 1,
+      "x": 8.5,
+      "trigger": { "kind": "walkOver" },
+      "points": 100,
+      "reactionText": "¡¡WAAAH!! ¡Una cáscara!",
+      "stunSeconds": 3
+    },
+    {
+      "id": "glue-armchair",
+      "name": "Pegamento en el sillón",
+      "itemId": "glue",
+      "floor": 0,
+      "x": 9,
+      "trigger": { "kind": "waypoint", "waypointId": "armchair" },
+      "points": 150,
+      "reactionText": "¡Me quedé pegado al sillón!",
+      "stunSeconds": 4
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "armchair",
+      "name": "Sillón",
+      "floor": 0,
+      "x": 9,
+      "waitSeconds": 6,
+      "activity": "Mira la tele"
+    },
+    {
+      "id": "fridge",
+      "name": "Heladera",
+      "floor": 0,
+      "x": 15,
+      "waitSeconds": 3,
+      "activity": "Pica algo"
+    },
+    {
+      "id": "bed",
+      "name": "Cama",
+      "floor": 1,
+      "x": 12,
+      "waitSeconds": 6,
+      "activity": "Duerme la siesta"
+    },
+    {
+      "id": "bathroom",
+      "name": "Baño",
+      "floor": 1,
+      "x": 2.2,
+      "waitSeconds": 4,
+      "activity": "Se lava los dientes"
+    },
+    {
+      "id": "window",
+      "name": "Ventana",
+      "floor": 0,
+      "x": 2.5,
+      "waitSeconds": 3,
+      "activity": "Vigila la vereda"
+    }
+  ],
+  "neighbour": {
+    "name": "Don Rulo",
+    "start": { "floor": 0, "x": 9 },
+    "speed": 2,
+    "angrySpeed": 2.8,
+    "chaseSpeed": 3.4,
+    "visionRange": 5,
+    "routine": ["armchair", "fridge", "bed", "bathroom"],
+    "angryRoutine": ["armchair", "window", "fridge", "bed"]
+  },
+  "player": { "start": { "floor": 0, "x": 0.8 }, "speed": 4 },
+  "exit": { "floor": 0, "x": 0.6 },
+  "scoring": {
+    "comboWindowSeconds": 30,
+    "comboBonus": 100,
+    "parTimeSeconds": 150,
+    "timeBonusPerSecond": 1,
+    "starThresholds": [100, 250, 400]
+  }
+}
