@@ -7,6 +7,18 @@ describe("niveles como datos", () => {
     expect(findLevelErrors(level01())).toEqual([]);
   });
 
+  it("todos los modelos 3D que usa el nivel existen", () => {
+    const level = level01();
+    const models = [
+      level.neighbour.look.model,
+      ...level.props.flatMap((p) => (p.model?.endsWith(".glb") ? [p.model] : [])),
+    ];
+    const available = Object.keys(import.meta.glob("../src/assets/models/**/*.glb")).map((p) =>
+      p.replace("../src/assets/models/", ""),
+    );
+    for (const model of models) expect(available, model).toContain(model);
+  });
+
   it("detecta referencias rotas y posiciones fuera de la casa", () => {
     const level = level01();
     level.neighbour.routine.push("no-existe");

@@ -16,6 +16,8 @@ interface DebugApi {
   advance(seconds: number, input?: Partial<InputState>): void;
   press(): void;
   renderFrames(count: number): void;
+  /** Espera a que el nivel activo termine de cargar sus modelos 3D. */
+  ready(): Promise<void>;
 }
 
 declare global {
@@ -64,6 +66,12 @@ function boot(): void {
       press: () => {
         paused = true;
         level()?.step({ ...NO_INPUT, interact: true });
+      },
+      ready: () => {
+        const active = manager.active;
+        return active instanceof LevelScene || active instanceof TitleScene
+          ? active.ready
+          : Promise.resolve();
       },
       renderFrames: (count) => {
         paused = true;

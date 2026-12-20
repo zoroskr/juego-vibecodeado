@@ -35,6 +35,13 @@ export function findLevelErrors(level: LevelDef): string[] {
       if (room.x1 <= room.x0) errors.push(`piso ${index}: "${room.id}" tiene ancho inválido`);
       cursor = room.x1;
     }
+    for (const room of rooms) {
+      for (const x of room.windows ?? []) {
+        if (x - 0.6 < room.x0 || x + 0.6 > room.x1) {
+          errors.push(`"${room.id}": la ventana en x=${x} no entra en la habitación`);
+        }
+      }
+    }
     if (cursor !== width) errors.push(`piso ${index}: las habitaciones no cubren todo el ancho`);
   });
 
@@ -68,7 +75,22 @@ export function findLevelErrors(level: LevelDef): string[] {
     checkPos(`waypoint ${wp.id}`, wp);
     if (wp.waitSeconds < 0) errors.push(`waypoint ${wp.id}: espera negativa`);
   }
-  for (const prop of level.props) checkPos(`mueble ${prop.id}`, prop);
+  checkUnique(
+    "muebles",
+    level.props.map((prop) => prop.id),
+  );
+  for (const prop of level.props) {
+    checkPos(`mueble ${prop.id}`, prop);
+    if (prop.model === undefined && prop.color === undefined) {
+      errors.push(`mueble ${prop.id}: necesita "model" o "color"`);
+    }
+    if (prop.model !== undefined && !/(\.glb$)|(^@[a-z]+$)/.test(prop.model)) {
+      errors.push(`mueble ${prop.id}: el modelo "${prop.model}" no es .glb ni un objeto "@nombre"`);
+    }
+    if (prop.width <= 0 || prop.height <= 0 || prop.depth <= 0) {
+      errors.push(`mueble ${prop.id}: medidas inválidas`);
+    }
+  }
 
   for (const prank of level.pranks) {
     checkPos(`broma ${prank.id}`, prank);
@@ -81,6 +103,9 @@ export function findLevelErrors(level: LevelDef): string[] {
 
   const { neighbour } = level;
   checkPos("vecino (inicio)", neighbour.start);
+  if (!neighbour.look.model.endsWith(".glb")) errors.push("vecino: el modelo no es .glb");
+  if (neighbour.look.height <= 0 || neighbour.look.girth <= 0)
+    errors.push("vecino: medidas inválidas");
   for (const [name, routine] of [
     ["rutina", neighbour.routine],
     ["rutina enojada", neighbour.angryRoutine],
