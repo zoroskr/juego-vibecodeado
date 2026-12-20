@@ -1,9 +1,57 @@
-import { samePlace, walkToward } from "../geometry";
+import { findStairs, roomAt, samePlace, walkToward } from "../geometry";
 import type { GameState } from "../state";
-import { canNeighbourSeePlayer } from "./vision";
+import { canNeighbourSeePlayer } from "./detection";
 
 export const CATCH_DISTANCE = 0.6;
 export const SEARCH_SECONDS = 3;
+/** Si te vio por última vez a esta distancia de una puerta o escalera, te sigue por ahí. */
+export const FOLLOW_REACH = 1.5;
+/** Cuánto entra al cuarto de al lado cuando te sigue por una puerta. */
+const FOLLOW_STEP = 0.6;
+
+/**
+ * Mientras te persigue, si te vio salir por una puerta o subirte a la escalera, va detrás tuyo
+ * en vez de quedarse en la puerta. Al entrar al otro cuarto, si estás ahí a la vista, te sigue
+ * corriendo; si te escondiste antes de que entre, te busca y se rinde.
+ */
+function followTrail(state: GameState): void {
+  const { player, neighbour: n, level } = state;
+  const last = n.lastSeen;
+  if (n.mode !== "chasing" || !last || player.hiddenIn !== null) return;
+
+  if (player.climb) {
+    const stairs = findStairs(level, player.climb.stairsId);
+    const up = player.climb.direction === "up";
+    const from = up
+      ? { floor: stairs.lowerFloor, x: stairs.lowerX }
+      : { floor: stairs.lowerFloor + 1, x: stairs.upperX };
+    const to = up
+      ? { floor: stairs.lowerFloor + 1, x: stairs.upperX }
+      : { floor: stairs.lowerFloor, x: stairs.lowerX };
+    if (samePlace(last, from, FOLLOW_REACH)) n.lastSeen = to;
+    return;
+  }
+
+  if (player.pos.floor !== last.floor) return;
+  const lastRoom = roomAt(level, last)?.id;
+  const playerRoom = roomAt(level, player.pos)?.id;
+  if (lastRoom === playerRoom) return;
+  for (const door of level.doors) {
+    if (door.floor !== last.floor || Math.abs(door.x - last.x) > FOLLOW_REACH) continue;
+    const left = roomAt(level, { floor: door.floor, x: door.x - 0.01 })?.id;
+    const right = roomAt(level, { floor: door.floor, x: door.x + 0.01 })?.id;
+    const side =
+      right === playerRoom && left === lastRoom
+        ? 1
+        : left === playerRoom && right === lastRoom
+          ? -1
+          : 0;
+    if (side !== 0) {
+      n.lastSeen = { floor: door.floor, x: door.x + side * FOLLOW_STEP };
+      return;
+    }
+  }
+}
 
 function currentRoutine(state: GameState): string[] {
   const def = state.level.neighbour;
@@ -41,10 +89,14 @@ export function updateNeighbour(state: GameState, dt: number): string | null {
 
   const sees = canNeighbourSeePlayer(state);
   if (sees) {
-    if (n.mode !== "chasing") state.events.push({ type: "spotted" });
+    if (n.mode !== "chasing") {
+      state.events.push({ type: "spotted" });
+      n.bubble = "¡EH! ¡¿Qué hacés en mi casa?!";
+    }
     n.mode = "chasing";
     n.lastSeen = { ...player.pos };
-    n.bubble = "¡EH! ¡¿Qué hacés en mi casa?!";
+  } else {
+    followTrail(state);
   }
 
   switch (n.mode) {

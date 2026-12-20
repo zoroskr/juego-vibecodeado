@@ -22,6 +22,19 @@ export interface RoomDef {
   windows?: number[];
 }
 
+/**
+ * Puerta en el tabique entre dos cuartos del mismo piso. Se abre sola cuando alguien pasa y
+ * marca el límite entre cuartos: el vecino sólo te ve si estás en su mismo cuarto.
+ */
+export interface DoorDef {
+  id: string;
+  floor: number;
+  /** Tiene que coincidir con el borde entre dos cuartos (`x1` de uno y `x0` del siguiente). */
+  x: number;
+  /** Color de la hoja (por defecto madera). */
+  color?: string;
+}
+
 export interface FloorDef {
   rooms: RoomDef[];
 }
@@ -129,7 +142,6 @@ export interface NeighbourDef {
   speed: number;
   angrySpeed: number;
   chaseSpeed: number;
-  visionRange: number;
   /** Ids de waypoints, en orden, para la rutina tranquila. */
   routine: string[];
   /** Rutina que sigue después de caer en una broma. */
@@ -155,6 +167,7 @@ export interface LevelDef {
     floors: FloorDef[];
   };
   stairs: StairsDef[];
+  doors: DoorDef[];
   props: PropDef[];
   hidingSpots: HidingSpotDef[];
   items: ItemDef[];

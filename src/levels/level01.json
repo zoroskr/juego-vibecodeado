@@ -93,6 +93,13 @@
       "upperX": 7
     }
   ],
+  "doors": [
+    { "id": "hall-living", "floor": 0, "x": 5 },
+    { "id": "living-kitchen", "floor": 0, "x": 12 },
+    { "id": "bathroom-corridor", "floor": 1, "x": 5, "color": "#e9eef0" },
+    { "id": "corridor-bedroom", "floor": 1, "x": 10 },
+    { "id": "bedroom-study", "floor": 1, "x": 15 }
+  ],
   "props": [
     {
       "id": "doormat",
@@ -734,7 +741,6 @@
     "speed": 2,
     "angrySpeed": 2.8,
     "chaseSpeed": 3.4,
-    "visionRange": 5,
     "routine": ["armchair", "fridge", "bed", "bathroom"],
     "angryRoutine": ["armchair", "window", "fridge", "bed"]
   },

@@ -1,12 +1,10 @@
 import { advanceClimb, samePlace, tryStartClimb } from "../geometry";
 import type { GameState, InputState } from "../state";
-import { canNeighbourSeePlayer } from "./vision";
+import { canNeighbourSeePlayer } from "./detection";
 
 export const INTERACT_REACH = 0.8;
 export const STAIRS_REACH = 0.6;
 const EDGE_MARGIN = 0.3;
-/** Si se esconde con el vecino mirándolo más cerca que esto, el vecino lo encuentra. */
-export const HIDE_SEEN_DISTANCE = 3;
 
 export type Interaction =
   | { kind: "pickUp"; id: string; label: string }
@@ -70,8 +68,8 @@ function interact(state: GameState): void {
       return;
     }
     case "hide":
-      player.seenHiding =
-        canNeighbourSeePlayer(state) && samePlace(player.pos, neighbour.pos, HIDE_SEEN_DISTANCE);
+      // Si el vecino está en el mismo cuarto, lo ve meterse.
+      player.seenHiding = canNeighbourSeePlayer(state);
       player.hiddenIn = action.id;
       if (player.seenHiding) {
         // Lo vio meterse: va directo al escondite.

@@ -45,6 +45,28 @@ export function findLevelErrors(level: LevelDef): string[] {
     if (cursor !== width) errors.push(`piso ${index}: las habitaciones no cubren todo el ancho`);
   });
 
+  // Puertas: una en cada borde entre dos cuartos del mismo piso, y sólo ahí.
+  checkUnique(
+    "puertas",
+    level.doors.map((door) => door.id),
+  );
+  level.house.floors.forEach((floor, index) => {
+    const boundaries = floor.rooms.map((room) => room.x0).filter((x) => x > 0);
+    const doors = level.doors.filter((door) => door.floor === index);
+    for (const x of boundaries) {
+      const count = doors.filter((door) => door.x === x).length;
+      if (count === 0) errors.push(`piso ${index}: falta una puerta entre cuartos en x=${x}`);
+      if (count > 1) errors.push(`piso ${index}: hay ${count} puertas en x=${x}`);
+    }
+  });
+  for (const door of level.doors) {
+    checkPos(`puerta ${door.id}`, door);
+    const floor = level.house.floors[door.floor];
+    if (floor && !floor.rooms.some((room) => room.x0 === door.x && door.x > 0)) {
+      errors.push(`puerta ${door.id}: x=${door.x} no está en el borde entre dos cuartos`);
+    }
+  }
+
   for (const stairs of level.stairs) {
     checkPos(`escalera ${stairs.id} (abajo)`, { floor: stairs.lowerFloor, x: stairs.lowerX });
     checkPos(`escalera ${stairs.id} (arriba)`, { floor: stairs.lowerFloor + 1, x: stairs.upperX });

@@ -1,4 +1,5 @@
 import type { GameState, InputState } from "./state";
+import { updateDoors } from "./systems/doors";
 import { updateNeighbour } from "./systems/neighbour";
 import { updatePlayer } from "./systems/player";
 import { updatePranks } from "./systems/pranks";
@@ -23,5 +24,6 @@ export function stepGame(state: GameState, input: InputState, dt: number = FIXED
     const arrivedAt = updateNeighbour(state, dt);
     if (isPlaying(state)) updatePranks(state, arrivedAt);
   }
+  updateDoors(state, dt);
   if (!isPlaying(state)) state.result = computeResult(state);
 }

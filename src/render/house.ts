@@ -4,13 +4,14 @@ import {
   MeshBuilder,
   PointLight,
   StandardMaterial,
+  TransformNode,
   Vector3,
   Vector4,
   VertexData,
   type Material,
   type Scene,
 } from "@babylonjs/core";
-import type { LevelDef, RoomDef } from "../levels/types";
+import type { DoorDef, LevelDef, RoomDef } from "../levels/types";
 import type { ModelLibrary } from "./assets";
 import { MAX_LIGHTS, type Palette } from "./materials";
 import { TextureFactory } from "./textures";
@@ -26,6 +27,9 @@ export const Z = {
 const WALL_T = 0.2;
 const SLAB_T = 0.3;
 const DOOR_H = 2.3;
+/** Hueco de las puertas entre cuartos (en profundidad): de DOOR_Z0 a DOOR_Z1. */
+export const DOOR_Z0 = -0.45;
+export const DOOR_Z1 = 0.8;
 const GROUND_Y = -0.35;
 /** Color del corte (la "sección" de paredes y losas que se ve de frente, como maqueta). */
 const CUT = "#4a3528";
@@ -431,36 +435,78 @@ function sideLining(b: Builder, room: RoomDef, x: number, y0: number, H: number,
   b.receivers.push(m);
 }
 
-/** Tabique entre cuartos: pared al fondo, dintel arriba de la puerta y marco de madera. */
+/** Tabique entre cuartos: pared al fondo y al frente, dintel y marco de madera. */
 function buildPartition(b: Builder, x: number, y0: number, H: number): void {
   const T = 0.09;
   const wall = b.color("#efe4cf");
   const top = y0 + H - SLAB_T;
-  b.box(`part-${x}-${y0}`, wall, x - T, x + T, y0, top, 0.8, Z.back - WALL_T);
-  b.box(`lintel-${x}-${y0}`, wall, x - T, x + T, y0 + DOOR_H, top, Z.front, 0.8);
+  b.box(`part-${x}-${y0}`, wall, x - T, x + T, y0, top, DOOR_Z1, Z.back - WALL_T);
+  // Tramo de pared delante de la puerta: deja un hueco de puerta normal y separa los cuartos.
+  b.box(`part-front-${x}-${y0}`, wall, x - T, x + T, y0, top, Z.front, DOOR_Z0);
+  b.box(`lintel-${x}-${y0}`, wall, x - T, x + T, y0 + DOOR_H, top, DOOR_Z0, DOOR_Z1);
   b.box(
     `part-cut-${x}-${y0}`,
     b.color(CUT),
     x - T,
     x + T,
-    y0 + DOOR_H,
+    y0,
     top + SLAB_T,
     Z.front - 0.01,
     Z.front,
   );
   // marco de la puerta
   const frame = b.color(WOOD);
-  b.box(
-    `frame-top-${x}-${y0}`,
-    frame,
-    x - T - 0.03,
-    x + T + 0.03,
-    y0 + DOOR_H - 0.1,
-    y0 + DOOR_H,
-    Z.front,
-    0.8,
+  const outer = [x - T - 0.03, x + T + 0.03] as const;
+  b.box(`frame-top-${x}-${y0}`, frame, ...outer, y0 + DOOR_H - 0.1, y0 + DOOR_H, DOOR_Z0, DOOR_Z1);
+  b.box(`frame-back-${x}-${y0}`, frame, ...outer, y0, y0 + DOOR_H, DOOR_Z1 - 0.02, DOOR_Z1 + 0.1);
+  b.box(`frame-front-${x}-${y0}`, frame, ...outer, y0, y0 + DOOR_H, DOOR_Z0 - 0.1, DOOR_Z0 + 0.02);
+}
+
+/**
+ * Hoja de una puerta entre cuartos. Devuelve el nodo de la bisagra (en el fondo del hueco):
+ * girándolo en y la puerta se abre hacia un cuarto o el otro.
+ */
+export function buildDoorLeaf(
+  scene: Scene,
+  palette: Palette,
+  door: DoorDef,
+  floorHeight: number,
+): TransformNode {
+  const hinge = new TransformNode(`door-${door.id}`, scene);
+  hinge.position.set(door.x, door.floor * floorHeight, DOOR_Z1 - 0.04);
+  const width = DOOR_Z1 - DOOR_Z0 - 0.08;
+  const height = DOOR_H - 0.12;
+  const leaf = MeshBuilder.CreateBox(
+    `door-${door.id}-leaf`,
+    { width: 0.07, height, depth: width },
+    scene,
   );
-  b.box(`frame-post-${x}-${y0}`, frame, x - T - 0.03, x + T + 0.03, y0, y0 + DOOR_H, 0.78, 0.9);
+  leaf.material = palette.get(door.color ?? "#a8693f");
+  leaf.parent = hinge;
+  leaf.position.set(0, height / 2 + 0.02, -width / 2);
+  // Tableros en relieve de los dos lados, para que se lea como puerta.
+  const panel = palette.get(door.color === undefined ? "#8c5532" : "#c9d3d6");
+  for (const side of [-1, 1]) {
+    for (const [y, h] of [
+      [0.55, 0.75],
+      [1.5, 0.8],
+    ] as const) {
+      const inset = MeshBuilder.CreateBox(
+        `door-${door.id}-panel`,
+        { width: 0.02, height: h, depth: width - 0.3 },
+        scene,
+      );
+      inset.material = panel;
+      inset.parent = hinge;
+      inset.position.set(side * 0.04, y, -width / 2);
+    }
+    const knob = MeshBuilder.CreateSphere(`door-${door.id}-knob`, { diameter: 0.09 }, scene);
+    knob.material = palette.get("#e8c35a");
+    knob.parent = hinge;
+    knob.position.set(side * 0.07, 1.05, -width + 0.14);
+  }
+  for (const m of hinge.getChildMeshes()) m.isPickable = false;
+  return hinge;
 }
 
 /** Puerta de entrada abierta, escalón y alero. */
