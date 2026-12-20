@@ -25,10 +25,14 @@ Reglas:
 - Al caer en una broma, el vecino queda aturdido unos segundos, **se enoja** y pasa a una
   **rutina enojada** (más rápido, otro recorrido).
 - **Combos:** si una broma se activa poco después de otra, suma puntos extra.
-- **Visión:** el vecino ve hacia adelante dentro de su habitación (cono amarillo en el piso). Si te
-  ve, te persigue (el cono se pone rojo).
-- **Esconderse:** en escondites (cortina, despensa, ropero). Si te ve meterte de cerca, te
-  encuentra; si te escondés antes, te busca un rato y se rinde.
+- **Cuartos con puertas:** cada cuarto está separado del siguiente por un tabique con puerta, que
+  se abre sola cuando alguien pasa (y avisa que el vecino viene).
+- **Detección por cuarto:** no hay cono ni distancia de visión. Si el pibe y el vecino están en el
+  mismo cuarto y el pibe no está escondido, el vecino lo ve y sale corriendo a agarrarlo. Si te
+  vas por una puerta o por la escalera mientras te corre, te sigue.
+- **Esconderse:** en escondites (cortina, despensa, ropero). Si te escondés con el vecino en el
+  mismo cuarto, te vio y te encuentra; si te escondés antes de que entre, te busca un rato y se
+  rinde.
 - Si te agarra, perdés el nivel.
 - **Puntaje:** bromas + combos + bonus por tiempo, con **1 a 3 estrellas**. No hay límite de tiempo
   duro.
@@ -62,7 +66,7 @@ Reglas:
 src/
   levels/     Niveles como datos (JSON) + tipos + validación
   game/       Lógica pura: estado, entidades y sistemas. No conoce Babylon ni el DOM
-    systems/  player, neighbour, vision, pranks, score
+    systems/  player, neighbour, detection, doors, pranks, score
   render/     Babylon: arma la casa a partir del nivel y dibuja el estado
   scenes/     Escenas (título, nivel) y SceneManager
   ui/         HUD y pantallas en DOM
@@ -84,7 +88,7 @@ src/
 
 - Casa de 2 pisos con formas simples.
 - El pibe camina, sube y baja la escalera, agarra objetos, arma bromas y se esconde.
-- Un vecino (Don Rulo) con rutina, visión, persecución y búsqueda.
+- Un vecino (Don Rulo) con rutina, detección por cuarto, persecución y búsqueda.
 - 2 bromas: cáscara de banana en el pasillo y pegamento en el sillón (combinables).
 - Pantalla de título, HUD y pantalla de resultado con estrellas.
 

@@ -30,15 +30,16 @@ test("título, bromas, persecución y final", async ({ page }) => {
   await page.evaluate(() => window.__game?.ready());
   await shot(page, "1-inicio");
 
-  // El pibe espera a que el vecino deje el sillón, va a la cocina y agarra la banana.
+  // El pibe espera a que el vecino deje la cocina (si estuvieran en el mismo cuarto lo vería) y
+  // agarra la banana.
   const pickedUp = await page.evaluate(() => {
     const game = window.__game;
     const state = game?.state();
     if (!game || !state) return false;
-    game.advance(7);
+    game.advance(13);
     state.player.pos = { floor: 0, x: 17.6 };
     game.press();
-    return state.player.inventory.includes("banana");
+    return state.player.inventory.includes("banana") && state.neighbour.mode !== "chasing";
   });
   expect(pickedUp).toBe(true);
   await shot(page, "2-banana");

@@ -37,4 +37,13 @@ describe("niveles como datos", () => {
     level.house.floors[0]!.rooms[0]!.x1 = 4;
     expect(findLevelErrors(level).some((e) => e.includes("hueco"))).toBe(true);
   });
+
+  it("exige una puerta en cada borde entre cuartos y sólo ahí", () => {
+    const level = level01();
+    level.doors = level.doors.filter((door) => door.id !== "living-kitchen");
+    level.doors.push({ id: "mal-puesta", floor: 0, x: 7 });
+    const errors = findLevelErrors(level);
+    expect(errors.some((e) => e.includes("falta una puerta") && e.includes("x=12"))).toBe(true);
+    expect(errors.some((e) => e.includes("mal-puesta"))).toBe(true);
+  });
 });

@@ -19,12 +19,11 @@ import {
 } from "@babylonjs/core";
 import { continuousPos } from "../game/geometry";
 import type { GameState, Walker } from "../game/state";
-import { visionSpan } from "../game/systems/vision";
 import type { PropDef, WaypointDef } from "../levels/types";
 import { ModelLibrary } from "./assets";
 import { drawBubble } from "./bubble";
 import { CharacterModel, type CharacterAnim, type CharacterLook } from "./characters";
-import { buildHouse, Z } from "./house";
+import { buildDoorLeaf, buildHouse, Z } from "./house";
 import { buildGluePuddle, buildItem, buildPeel, buildProcedural } from "./items";
 import { MAX_LIGHTS, Palette } from "./materials";
 
@@ -42,6 +41,9 @@ const KID_LOOK: CharacterLook = {
   },
   hide: [],
 };
+
+/** Cuánto gira la hoja de una puerta abierta del todo (radianes). */
+const DOOR_SWING = 1.45;
 
 /** Ángulo para mirar a un costado girando un poco hacia la cámara (3/4). */
 const SIDE_YAW = Math.PI / 2 + 0.5;
@@ -61,9 +63,7 @@ export class LevelView {
   private readonly bubbleCanvas: HTMLCanvasElement;
   private readonly bubbleTexture: DynamicTexture;
   private bubbleText = "";
-  private readonly vision: Mesh;
-  private readonly visionCalm: StandardMaterial;
-  private readonly visionAlert: StandardMaterial;
+  private readonly doorNodes = new Map<string, TransformNode>();
   private readonly itemNodes = new Map<string, TransformNode>();
   private readonly prankNodes = new Map<string, TransformNode>();
   private cameraX: number;
@@ -159,16 +159,15 @@ export class LevelView {
     this.bubbleMesh.material = bubbleMat;
     this.bubbleMesh.renderingGroupId = 1;
 
-    // Cono de visión: una franja translúcida en el piso
-    this.visionCalm = this.palette.glow("#fff27a");
-    this.visionCalm.alpha = 0.32;
-    this.visionAlert = this.palette.glow("#ff4b3a");
-    this.visionAlert.alpha = 0.38;
-    this.vision = MeshBuilder.CreateBox(
-      "vision",
-      { width: 1, height: 0.02, depth: 1.3 },
-      this.scene,
-    );
+    // Puertas entre cuartos (se abren solas cuando alguien pasa)
+    for (const door of level.doors) {
+      const hinge = buildDoorLeaf(this.scene, this.palette, door, H);
+      for (const m of hinge.getChildMeshes()) {
+        m.receiveShadows = true;
+        this.shadows.addShadowCaster(m, false);
+      }
+      this.doorNodes.set(door.id, hinge);
+    }
 
     for (const item of level.items) {
       const node = buildItem(this.scene, this.palette, item, `item-${item.id}`);
@@ -341,13 +340,12 @@ export class LevelView {
       Z.front - 0.3,
     );
 
-    // Cono de visión
-    const span = visionSpan(state);
-    this.vision.isVisible = span !== null && state.status === "playing";
-    if (span) {
-      this.vision.scaling.x = Math.max(0.01, span.x1 - span.x0);
-      this.vision.position.set((span.x0 + span.x1) / 2, span.floor * H + 0.02, Z.characters + 0.1);
-      this.vision.material = neighbour.mode === "chasing" ? this.visionAlert : this.visionCalm;
+    // Puertas: giran sobre la bisagra según cuánto están abiertas
+    for (const [id, hinge] of this.doorNodes) {
+      const door = state.doors[id];
+      if (!door) continue;
+      const eased = door.open * door.open * (3 - 2 * door.open);
+      hinge.rotation.y = -door.side * eased * DOOR_SWING;
     }
 
     // Objetos y bromas (los que están en el mundo giran un poquito para llamar la atención)

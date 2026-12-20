@@ -17,7 +17,7 @@ export interface Walker {
 export interface PlayerState extends Walker {
   inventory: string[];
   hiddenIn: string | null;
-  /** Se escondió mientras el vecino lo estaba mirando de cerca: el escondite no sirve. */
+  /** Se escondió con el vecino en el mismo cuarto: lo vio y el escondite no sirve. */
   seenHiding: boolean;
 }
 
@@ -35,6 +35,12 @@ export interface NeighbourState extends Walker {
 
 export type ItemStatus = "inWorld" | "held" | "used";
 export type PrankStatus = "pending" | "armed" | "done";
+
+/** Estado de una puerta: cuánto está abierta (0..1) y hacia qué lado gira la hoja. */
+export interface DoorState {
+  open: number;
+  side: 1 | -1;
+}
 
 export type GameStatus = "playing" | "won" | "lost";
 
@@ -73,6 +79,7 @@ export interface GameState {
   neighbour: NeighbourState;
   items: Record<string, ItemStatus>;
   pranks: Record<string, PrankStatus>;
+  doors: Record<string, DoorState>;
   score: ScoreState;
   /** Eventos del último paso de simulación, para sonido, HUD y efectos. */
   events: GameEvent[];
@@ -122,6 +129,9 @@ export function createGameState(level: LevelDef): GameState {
     },
     items: Object.fromEntries(level.items.map((item) => [item.id, "inWorld" as const])),
     pranks: Object.fromEntries(level.pranks.map((prank) => [prank.id, "pending" as const])),
+    doors: Object.fromEntries(
+      level.doors.map((door) => [door.id, { open: 0, side: 1 } satisfies DoorState]),
+    ),
     score: { prankPoints: 0, comboBonus: 0, combos: 0, lastPrankTime: null },
     events: [],
     result: null,
